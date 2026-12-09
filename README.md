@@ -24,7 +24,7 @@ This debug build runs the original DOS/English game in ScummVM's SCI engine. It 
 
 ## Install and import
 
-1. Install **PocketOrganizer-debug.apk** on the handheld, or run `adb install -r out/PocketOrganizer-debug.apk`.
+1. Download **PocketOrganizer-debug.apk** from [Retroid Preview 1](https://github.com/yakalmighty/leisure-suit-larry-2-duo/releases/tag/retroid-preview-1). Open the APK on the handheld to install it, or run `adb install -r PocketOrganizer-debug.apk` from your computer.
 2. The APK contains no playable game data. From your own English DOS GOG installation, copy **RESOURCE.MAP**, **RESOURCE.001**, **RESOURCE.002**, and **RESOURCE.003** to one folder on the handheld. Open **Play → Import game folder** and select that folder. The app checks all four files against the supported release before starting. Previously imported matching files work after an update. The check identifies the supported data and cannot establish who owns a copy.
 3. **Manual** includes the game manual, Greatest Hits and Misses manual, and the supplied walkthrough. Pinch to zoom, drag to pan, and use Previous and Next to turn pages. Each PDF remembers its own page and bookmarks.
 4. At the matching-photo prompt, the phone book fills the organizer automatically. Tap the matching portrait to enter its number, or tap **Skip phone check** at the top. Pinch to zoom. The organizer tabs come back after the check.
