@@ -24,7 +24,7 @@ This debug build runs the original DOS/English game in ScummVM's SCI engine. It 
 
 ## Install and import
 
-1. Download **PocketOrganizer-debug.apk** from [Retroid Preview 1](https://github.com/yakalmighty/leisure-suit-larry-2-duo/releases/tag/retroid-preview-1). Open the APK on the handheld to install it, or run `adb install -r PocketOrganizer-debug.apk` from your computer.
+1. Download [**Leisure suit Larry 2 Duo beta 0.1.0.apk**](https://github.com/yakalmighty/leisure-suit-larry-2-duo/releases/download/retroid-preview-1/Leisure.suit.Larry.2.Duo.beta.0.1.0.apk). Open the APK on the handheld to install it, or run `adb install -r "Leisure.suit.Larry.2.Duo.beta.0.1.0.apk"` from your computer.
 2. The APK contains no playable game data. From your own English DOS GOG installation, copy **RESOURCE.MAP**, **RESOURCE.001**, **RESOURCE.002**, and **RESOURCE.003** to one folder on the handheld. Open **Play → Import game folder** and select that folder. The app checks all four files against the supported release before starting. Previously imported matching files work after an update. The check identifies the supported data and cannot establish who owns a copy.
 3. **Manual** includes the game manual, Greatest Hits and Misses manual, and the supplied walkthrough. Pinch to zoom, drag to pan, and use Previous and Next to turn pages. Each PDF remembers its own page and bookmarks.
 4. At the matching-photo prompt, the phone book fills the organizer automatically. Tap the matching portrait to enter its number, or tap **Skip phone check** at the top. Pinch to zoom. The organizer tabs come back after the check.
@@ -63,7 +63,7 @@ Physical Retroid testing used USB ADB to exercise actual display, touch, and key
 
 ## Build from source
 
-Use PowerShell, JDK 17, Android platform 35, Android build-tools 35.0.0 and NDK r27c for Windows. **build.ps1** accepts paths for those tools, the arm64 libretro core, and its API header. It creates and verifies **out/PocketOrganizer-debug.apk**. The default local development paths correspond to the extracted tools under **.local**.
+Use PowerShell, JDK 17, Android platform 35, Android build-tools 35.0.0 and NDK r27c for Windows. **build.ps1** accepts paths for those tools, the arm64 libretro core, and its API header. It creates and verifies **out/Leisure suit Larry 2 Duo beta 0.1.0.apk**. The default local development paths correspond to the extracted tools under **.local**.
 
 Use the provided build input **scummvm-room-android.so** with `./build.ps1 -Core ./out/scummvm-room-android.so`. Its SHA-256 is **77a9afed5ad4629ac770a202049e5cc4dc7c2c6da474ad001f0bc72883a2c649**. To build the core from source, use the exact upstream revision and the included **runtime/room-id.patch**. Game resources are imported separately. The four owner-supplied PDFs are bundled in this local build.
 

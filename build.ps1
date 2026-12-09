@@ -42,6 +42,6 @@ try {
            '-alias','androiddebugkey','-keypass','android','-dname','CN=Android Debug','-keyalg','RSA','-keysize','2048','-validity','10000')
     }
     Run "$BuildTools/apksigner.bat" @('sign','--ks','.local/debug.keystore','--ks-pass','pass:android',
-        '--out','out/PocketOrganizer-debug.apk','out/aligned.apk')
-    Run "$BuildTools/apksigner.bat" @('verify','out/PocketOrganizer-debug.apk')
+        '--out','out/Leisure suit Larry 2 Duo beta 0.1.0.apk','out/aligned.apk')
+    Run "$BuildTools/apksigner.bat" @('verify','out/Leisure suit Larry 2 Duo beta 0.1.0.apk')
 } finally { Pop-Location }
