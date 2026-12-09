@@ -95,7 +95,7 @@ Use the provided build input **scummvm-room-android.so** with `./build.ps1 -Core
 ## Credits
 
 - **Original game** — Al Lowe and the Sierra On-Line team created *Leisure Suit Larry 2: Goes Looking for Love (in Several Wrong Places)*.
-- **Android project and Retroid screenshots** — [yakalmighty](https://github.com/yakalmighty).
-- **Game runtime** — The ScummVM contributors maintain the SCI engine. The Libretro contributors provide the core used by the Android project. [ScummVM Libretro source](https://github.com/libretro/scummvm)
-- **Reference material** — Sierra On-Line's original manuals and the [walkthrough hosted on Al Lowe's site](https://allowe.com/images/Larry/WalkThrus/LSL2%20Walkthru.pdf).
+- **Creator of this port is me** — [yakalmighty](https://github.com/yakalmighty). If you would like to support me on more projects like these here is my Ko-fi https://ko-fi.com/yakalmighty
+- **Game runtime** — The ScummVM contributors maintain the SCI engine. The Libretro contributors provide the core used by the Android project. [ScummVM Libretro source](https://github.com/libretro/scummvm) 
+- **Reference material** — Sierra On-Line's original manuals and the [walkthrough hosted on Al Lowe's site](https://allowe.com/images/Larry/WalkThrus/LSL2%20Walkthru.pdf). http://larrylaffer.net/lslgames/lsl2-general/lsl2-walk-thru
 - **Organizer font** — The VT323 Project Authors. [VT323 source and license](https://github.com/google/fonts/tree/main/ofl/vt323)
