@@ -14,6 +14,8 @@ Play the original Sierra adventure on the top screen of a Retroid dual-screen ha
 
 ## Retroid screenshots
 
+[Watch Leisure Suit Larry 2 Duo gameplay on YouTube](https://www.youtube.com/watch?v=HJSLJFjx6vY).
+
 | Play and scratch-off commands | A.I Lowe room hints | Manual alongside gameplay |
 | --- | --- | --- |
 | [![Play tab with scratch-off cards at Eve's house](docs/screenshots/play.jpg)](docs/screenshots/play.jpg) | [![A.I Lowe and a speech bubble at the music shop](docs/screenshots/ai-lowe.jpg)](docs/screenshots/ai-lowe.jpg) | [![Game manual open below the street scene](docs/screenshots/manual.jpg)](docs/screenshots/manual.jpg) |
@@ -89,3 +91,11 @@ Use the provided build input **scummvm-room-android.so** with `./build.ps1 -Core
 | Room-specific hints | Verified Eve's house, the street near the park, the park clue in A.I Lowe, and the return to Eve's house on save restore. Other rooms and in-room state changes were not exhaustively tested. |
 | Live inventory and walkthrough checkpoints | On the physical Retroid via ADB, verified the inventory and hint after restoring saves with the ticket carried and handed in, then restoring the earlier save again. Tapping a carried item inserted it into the parser draft. The Retroid has no Android text-to-speech service. |
 | Fresh device file-picker import and emulator | Not exercised. The Retroid test used ADB to stage the same files in app storage |
+
+## Credits
+
+- **Original game** — Al Lowe and the Sierra On-Line team created *Leisure Suit Larry 2: Goes Looking for Love (in Several Wrong Places)*.
+- **Android project and Retroid screenshots** — [yakalmighty](https://github.com/yakalmighty).
+- **Game runtime** — The ScummVM contributors maintain the SCI engine. The Libretro contributors provide the core used by the Android project. [ScummVM Libretro source](https://github.com/libretro/scummvm)
+- **Reference material** — Sierra On-Line's original manuals and the [walkthrough hosted on Al Lowe's site](https://allowe.com/images/Larry/WalkThrus/LSL2%20Walkthru.pdf).
+- **Organizer font** — The VT323 Project Authors. [VT323 source and license](https://github.com/google/fonts/tree/main/ofl/vt323)
