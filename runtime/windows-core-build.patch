@@ -1,0 +1,131 @@
+--- a/backends/platform/libretro/Makefile.common
++++ b/backends/platform/libretro/Makefile.common
+@@ -322,13 +322,8 @@
+ 
+ ifeq (,$(filter clean datafiles coreinfo,$(MAKECMDGOALS)))
+ $(info Configuring ScummVM engines...)
+-ifneq ($(shell cd $(SCRIPTS_PATH); ./configure_engines.sh $(ROOT_PATH) $(SCUMMVM_PATH) $(NO_WIP) $(STATIC_LINKING) $(LITE) $(UNAVAILABLE_DEPS)),0)
+-   $(error Configuring ScummVM engines failed)
+-else
+ -include $(SCUMMVM_PATH)/config.mk.engines
+ -include $(SCUMMVM_PATH)/engines/engines.mk
+-   $(info - ScummVM engines configured)
+-endif
+ endif
+ 
+ ifeq ($(USE_MT32EMU),1)
+@@ -341,12 +336,7 @@
+ endif
+ 
+ # Retrieve shared modules definitions from main Makefile.common
+-RETRIEVED_SHARED_MODULES := $(shell cat $(UP_COMMON_MAKE) | tr -s "\n" "\00" | sed -e 's|.*-include engines/engines.mk||' -e 's|\#\#\#.*||' | tr -s "\00" "\n" > $(SHARED_MOD_MAKE) && printf ok || printf error)
+-ifeq ($(RETRIEVED_SHARED_MODULES), ok)
+-   include $(SHARED_MOD_MAKE)
+-else
+-   $(error Error retrieving shared modules definitions from main Makefile.common)
+-endif
++include $(SHARED_MOD_MAKE)
+ 
+ # script.mri tail
+ ifeq ($(STATIC_LINKING),1)
+@@ -364,26 +354,4 @@
+ # Rules
+ ######################################################################
+ 
+-core: $(TARGET)
+-
+-noengine: $(TARGET)
+-
+-datafiles: scummvm.zip
+-
+-coreinfo: $(TARGET_NAME)_libretro.info
+-
+-all: $(TARGET) scummvm.zip $(TARGET_NAME)_libretro.info
+-
+-#bundle_files
+-scummvm.zip: $(SCUMMVM_PATH)/dists/scummvm.rc
+-	@echo Preparing $@
+-ifeq (, $(shell which zip))
+-	$(error "No zip found, consider doing apt-get install zip")
+-endif
+-	@$(SCRIPTS_PATH)/bundle_datafiles.sh $(ROOT_PATH) $(SCUMMVM_PATH) bundle $(TARGET_NAME)
+-
+-$(TARGET_NAME)_libretro.info: $(SCUMMVM_PATH)/dists/scummvm.rc
+-	@echo Preparing $@
+-	@$(SCRIPTS_PATH)/bundle_datafiles.sh $(ROOT_PATH) $(SCUMMVM_PATH) info $(TARGET_NAME) $(CORE_NAME) $(CORE_EXTENSIONS) $(SCUMMVM_SYSTEM_SUBDIR) $(SCUMMVM_EXTRA_SUBDIR) $(SCUMMVM_THEME_SUBDIR)
+-
+-.PHONY: all core datafiles coreinfo
++
+--- a/backends/platform/libretro/dependencies.mk
++++ b/backends/platform/libretro/dependencies.mk
+@@ -13,7 +13,7 @@
+ DEPS_URL_libretro-common    := https://github.com/libretro/libretro-common
+ DEPS_COMMIT_libretro-common := 879c8d507b0b52e77e27d759239c2b5df1e26dfd
+ 
+-submodule_test  = $(if $(shell result=$$($(SCRIPTS_PATH)/configure_submodules.sh $(DEPS_URL_$(1)) $(DEPS_COMMIT_$(1)) $(DEPS_PATH) $(DEBUG_ALLOW_DIRTY_SUBMODULES) $(DEPS_FOLDER_$(1))) ; { [ -z $$result ] || [ ! $$result = 0 ] ; } && printf error),$(1))
++submodule_test =
+ $(info Configuring submodules...)
+ SUBMODULE_FAILED = $(strip $(findstring $(foreach SUBMODULE,$(DEPS_SUBMODULES),$(call submodule_test,$(SUBMODULE))),$(DEPS_SUBMODULES)))
+ 
+@@ -683,3 +683,4 @@
+ $(info System libcurl not available, dropping cloud feature.)
+ endif
+ endif
++
+--- a/backends/platform/libretro/jni/Android.mk
++++ b/backends/platform/libretro/jni/Android.mk
+@@ -1,4 +1,4 @@
+-LOCAL_PATH  := $(call my-dir)
++LOCAL_PATH  := $(abspath $(call my-dir))
+ ROOT_PATH   := $(LOCAL_PATH)/..
+ TARGET_NAME := scummvm
+ HAVE_OPENGLES2 := 1
+@@ -38,7 +38,7 @@
+ include $(CLEAR_VARS)
+ LOCAL_MODULE          := retro
+ LOCAL_MODULE_FILENAME := libretro
+-LOCAL_SRC_FILES       := $(DETECT_OBJS:%.o=$(SCUMMVM_PATH)/%.cpp)  $(OBJS_DEPS:%.o=%.c) $(OBJS_MODULES:%.o=%.cpp) $(OBJS:%.o=%.cpp)
++LOCAL_SRC_FILES       := $(DETECT_OBJS:%.o=$(SCUMMVM_PATH)/%.cpp)  $(OBJS_DEPS:%.o=%.c) $(OBJS_MODULES:%.o=%.cpp) $(patsubst %.o,%.cpp,$(filter %.o,$(OBJS)))
+ LOCAL_C_INCLUDES      := $(subst -I,,$(INCLUDES))
+ LOCAL_CPPFLAGS        := $(COREFLAGS) -std=c++11
+ LOCAL_CFLAGS          := $(COREFLAGS)
+@@ -52,3 +52,4 @@
+ LOCAL_CPP_FEATURES    := rtti
+ LOCAL_ARM_MODE        := arm
+ include $(BUILD_SHARED_LIBRARY)
++
+--- a/backends/platform/libretro/lite_engines.list
++++ b/backends/platform/libretro/lite_engines.list
+@@ -1,32 +1 @@
+-agi
+-agos
+-agos2
+-cine
+-cruise
+-draci
+-drascula
+-eob
+-gob
+-groovie
+-he
+-ihnm
+-kyra
+-lol
+-lure
+-made
+-mortevielle
+-parallaction
+-queen
+-saga
+ sci
+-sci32
+-scumm
+-scumm_7_8
+-sherlock
+-sky
+-sword1
+-sword2
+-teenagent
+-tinsel
+-touche
+-tucker

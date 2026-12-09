@@ -1,0 +1,135 @@
+--- a/engines/sci/engine/kevent.cpp
++++ b/engines/sci/engine/kevent.cpp
+@@ -26,6 +26,7 @@
+ #include "sci/engine/guest_additions.h"
+ #include "sci/engine/kernel.h"
+ #include "sci/engine/savegame.h"
++#include "sci/engine/script.h"
+ #include "sci/engine/selector.h"
+ #include "sci/engine/state.h"
+ #include "sci/console.h"
+@@ -39,9 +40,118 @@
+ #include "sci/graphics/frameout.h"
+ #endif
+ 
++#if defined(__LIBRETRO__) && defined(__ANDROID__)
++
++
++static int organizerRoom = -1;
++static uint64 organizerInventory = 0;
++static uint32 organizerAwards = 0;
++static int organizerResumeRequest = 0;
++static int organizerResumeResult = 0;
++
++extern "C" __attribute__((visibility("default"))) void retro_organizer_request_resume(int request) {
++    __atomic_store_n(&organizerResumeResult, 0, __ATOMIC_RELAXED);
++    __atomic_store_n(&organizerResumeRequest, request, __ATOMIC_RELEASE);
++}
++
++extern "C" __attribute__((visibility("default"))) int retro_organizer_resume_result() {
++    return __atomic_load_n(&organizerResumeResult, __ATOMIC_ACQUIRE);
++}
++
++extern "C" __attribute__((visibility("default"))) uint32 retro_organizer_awards() {
++    return __atomic_load_n(&organizerAwards, __ATOMIC_RELAXED);
++}
++
++extern "C" __attribute__((visibility("default"))) uint64 retro_organizer_inventory() {
++    return __atomic_load_n(&organizerInventory, __ATOMIC_RELAXED);
++}
++
++extern "C" __attribute__((visibility("default"))) int retro_organizer_room() {
++    return __atomic_load_n(&organizerRoom, __ATOMIC_RELAXED);
++}
++#endif
++
+ namespace Sci {
+ 
++#if defined(__LIBRETRO__) && defined(__ANDROID__)
++// Four-digit IDs are outside the original SCI save list.
++static const int kOrganizerResumeSlot = 1000;
++static const int kOrganizerStagingSlot = 1001;
++
++static bool handleOrganizerResume(EngineState *s) {
++    const int request = __atomic_load_n(&organizerResumeRequest, __ATOMIC_ACQUIRE);
++    if (request == 0 || s->executionStackBase)
++        return false;
++
++    if (request == 1 && !g_sci->_guestAdditions->userHasControl())
++        return false;
++
++    __atomic_store_n(&organizerResumeRequest, 0, __ATOMIC_RELAXED);
++    if (request == 1) {
++        const bool saved = gamestate_save(s, kOrganizerStagingSlot, "Android resume", "");
++        __atomic_store_n(&organizerResumeResult, saved ? 1 : -1, __ATOMIC_RELEASE);
++        return false;
++    }
++    if (request == 2) {
++        g_sci->getEventManager()->flushEvents();
++        const bool restored = gamestate_restore(s, kOrganizerResumeSlot) &&
++            s->abortScriptProcessing == kAbortLoadGame;
++        __atomic_store_n(&organizerResumeResult, restored ? 1 : -1, __ATOMIC_RELEASE);
++        return restored;
++    }
++    return false;
++}
++
++static void publishLarryAwards(EngineState *s) {
++    const reg_t *globals = s->variables[VAR_GLOBAL];
++    uint32 awards = 0;
++    // LSL2 globals 471–480 are one-time point flags in the supported DOS scripts.
++    for (int index = 0; index < 10 && 471 + index < s->variablesMax[VAR_GLOBAL]; ++index)
++        if (globals[471 + index] == TRUE_REG)
++            awards |= 1U << index;
++    // Room 36 sets this flag when the lifeboat timer switch is moved.
++    if (s->variablesMax[VAR_GLOBAL] > 126 && globals[126] == TRUE_REG)
++        awards |= 1U << 10;
++    __atomic_store_n(&organizerAwards, awards, __ATOMIC_RELAXED);
++}
++
++static void publishLarryInventory(SegManager *segments, reg_t ego) {
++    const Script *script = segments->getScriptIfLoaded(segments->getScriptSegment(0));
++    if (!script)
++        return;
++
++    // SCI InvI.owner is the Ego object while carried, or -1 after disposal.
++    const uint16 lastInventoryView = 31;
++    uint32 carried = 0, acquired = 0;
++    const ObjMap &objects = script->getObjectMap();
++    for (ObjMap::const_iterator it = objects.begin(); it != objects.end(); ++it) {
++        const Object &item = it->_value;
++        if (item.isClass() || item.getVarCount() != 11 ||
++            strcmp(segments->getObjectName(item.getSuperClassSelector()), "Iitem") != 0)
++            continue;
++        const uint16 view = item.getVariable(7).toUint16();
++        if (view == 0 || view > lastInventoryView)
++            continue;
++        const reg_t owner = item.getVariable(6);
++        const bool isCarried = !ego.isNull() && owner == ego;
++        if (isCarried)
++            carried |= 1U << (view - 1);
++        if (isCarried || (owner.getSegment() == 0 && owner.getOffset() == 0xffff))
++            acquired |= 1U << (view - 1);
++    }
++    __atomic_store_n(&organizerInventory, (uint64(acquired) << 32) | carried, __ATOMIC_RELAXED);
++}
++#endif
++
+ reg_t kGetEvent(EngineState *s, int argc, reg_t *argv) {
++#if defined(__LIBRETRO__) && defined(__ANDROID__)
++    if (g_sci->getGameId() == GID_LSL2 && s->variables[VAR_GLOBAL]) {
++        publishLarryAwards(s);
++        publishLarryInventory(s->_segMan, s->variables[VAR_GLOBAL][kGlobalVarEgo]);
++        __atomic_store_n(&organizerRoom, s->currentRoomNumber(), __ATOMIC_RELAXED);
++        if (handleOrganizerResume(s)) return NULL_REG;
++    }
++#endif
+ 	SciEventType mask = (SciEventType)argv[0].toUint16();
+ 	reg_t obj = argv[1];
+ 	SciEvent curEvent;
+@@ -442,3 +552,5 @@
+ #endif
+ 
+ } // End of namespace Sci
++
++

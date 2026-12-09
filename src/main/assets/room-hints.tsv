@@ -1,0 +1,76 @@
+# SCI room ID<TAB>name<TAB>clue<TAB>pipe-separated commands
+11	TV studio exterior	Read the signs before heading inside.	Look at the television studio|Read the sign
+12	Hollywood overlook	Look beyond the wall for landmarks.	Look over the wall at the Hollywood sign|Look at the Hollywood Hills|Look at the freeway
+13	Liquor store alley	Look at the fence and the store's garbage bin.	Look at the liquor store|Search through the store's garbage bin|Look through the knothole in the fence|Talk to the people through the knothole
+14	Quikie Mart exterior	Check the storefront and window before entering.	Look at the Quikie Mart|Look in the Quikie Mart window
+15	Music shop exterior	Examine the left glass door.	Look at the door of the music store
+16	Molto Lira exterior	Look for the entrance to the clothing shop.	
+17	Burger shop exterior	Examine the restaurant before moving on.	
+18	Drugstore exterior	Look for the drugstore entrance.	
+19	Street near the park	The bushes are worth a closer look.	Look at the scene|Look at the bushes
+20	Jogger's street	Watch for a passerby. The person may only be there briefly.	
+21	Street near the bar	Look at the street fixtures.	Look at the area|Look at the street light
+22	Bar exterior	Check the storefront and the exits.	
+23	Eve's house	The garage and street sign are worth examining.	Look at the garage|Read the street sign|Sing to the balcony|Open Eve's bedroom window
+24	Studio approach	Look at the surrounding buildings for clues to where you are.	
+25	Barber shop exterior	Look for the barber shop entrance.	
+26	Harbor	Keep your travel documents handy when you approach the ship.	
+27	Gangplank	Follow the gangplank to board the ship.	
+31	Cruise ship map	Pick your next destination on the ship map.	
+32	Larry's cabin	Look at the furnishings and the cabin door.	
+33	Mama's cabin	Try the furniture drawers.	Open drawer
+34	Ship pool	Entering the water and swimming are separate actions.	
+35	Ship restaurant	Check the counter and anything left on it.	
+36	Ship bridge	Examine the controls on the bridge.	
+37	Ship barber shop	Try sitting down when you are ready.	Sit
+38	Lifeboat deck	Look for the lifeboat and prepare before boarding.	
+40	Resort jungle	Look around where the path opens up.	
+41	West resort beach	Check the beach before you leave.	
+42	Middle resort beach	Look for anything left on the sand.	
+43	Resort restaurant	Investigate the restaurant and its furnishings.	
+44	Resort guest room	Look through the room for supplies.	
+45	Resort barber shop	Try sitting down when you are ready.	Sit
+47	East resort beach	Pay attention to who is nearby.	
+48	Resort cliff path	Follow the path and check what Larry is wearing.	
+50	Airport exterior	Pay attention to the people outside the airport.	
+51	Airport barber shop exterior	Check for a shop door before continuing.	
+52	Airport ticket desk	Look around the desk before buying a ticket.	
+53	Airport customs	Have your passport ready for inspection.	
+54	Airport X-ray	Watch the luggage as it passes.	
+55	Airport snack bar	Look around the snack bar and check the machines.	
+56	Airport walkway	Follow the walkway and watch for doors.	
+57	Airport waiting area	Examine the desk and have your ticket ready.	
+58	Jetway	Look around the jetway before boarding.	
+61	Plane west cabin	Look for an exit as you move through the cabin.	
+62	Plane middle cabin	Pay attention to the other passengers and the people serving drinks.	
+63	Plane east cabin	Look at the emergency door and check your equipment first.	
+64	Falling from the plane	Check whether Larry's parachute is ready.	
+65	Falling toward the island	Check that your parachute is open.	
+70	Tree landing	Look at what is holding Larry in the tree.	
+71	North jungle	Examine the ground and keep low near the bush.	
+72	South jungle	Watch the branches before approaching the tree.	
+73	Quicksand	Study the lighter path across the sand.	
+74	Jungle river	Look up for a way to cross without wading.	
+75	Island beach	Look around where the water meets the sand.	
+76	West village	Explore the village and look for paths to the volcano.	
+77	Middle village	Check the fire ring.	
+78	East village	Look for paths connecting the village and the beach.	
+79	Chasm	Look for something above the gap that you could reach.	
+80	Volcano path	Follow the path and inspect the ground ahead.	
+81	Glacier	Look at what makes the steps slippery.	
+82	Volcano summit	Examine the crevice and the sealed entrance.	
+99	Eve's house	The garage and street sign are worth examining.	Look at the garage|Read the street sign|Sing to the balcony|Open Eve's bedroom window
+101	TV studio reception	Check what the receptionist asks for.	
+102	TV studio green room	There is a bench where Larry can wait.	Sit|Stand
+103	Dating show	Answer the host when prompted.	
+104	Lottery show	Watch the host and wait for the game prompt.	
+114	Quikie Mart interior	Check the clerk, the counter, and the soda dispenser.	Look at the clerk|Talk to the southern woman|Look around the Quikie Mart|Look at the soda dispenser
+115	Music shop interior	Look around the shop and see who is here.	
+116	Molto Lira interior	Inspect the shop's swimwear.	
+118	Drugstore interior	Look at the goods on the shelves.	
+125	Los Angeles barber shop	Try sitting down when you are ready.	Sit
+131	Lifeboat	Check what supplies Larry is carrying.	
+134	Underwater	Keep an eye on Larry's air and look around the pool.	
+151	Airport barber shop	Try the barber's chair when you're ready.	Sit
+178	Island barber shop	Try sitting down when you are ready.	Sit
+181	Volcano trail	Follow the trail and look at what blocks your route.	
