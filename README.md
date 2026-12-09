@@ -2,13 +2,15 @@
 
 Play the original Sierra adventure on the top screen of a Retroid dual-screen handheld and keep Larry's pocket organizer on the touchscreen below. The organizer talks to the running game, so its room suggestions, inventory, and story hints follow your progress.
 
-## What the second screen adds
+## Features
 
+- **Built-in walkthrough and manuals.** Read the step-by-step guide on the lower screen while you play. Pinch to zoom, bookmark a page, or pin it in place as Larry moves between rooms.
+- **Autosave and resume.** When the handheld sleeps, the app goes into the background, or you choose **Save & quit**, the game attempts a resume save. Reopen the app to pick up where you left off. If a cutscene or prompt interrupts the save, a cold launch uses the last safe checkpoint.
+- **Controller support.** Walk with the D-pad or left stick and steer the cursor with the right stick. The controller stays with the game while you use the organizer's touchscreen. On a single-screen device, the shoulder buttons switch layouts.
+- **53 achievements.** Earn trophies for story milestones and hidden discoveries. Scratch a covered card to reveal its goal, and watch for a trophy pop-up when you unlock one.
 - **Scratch-off commands.** Rub a card to see a suggested action for your current room, then tap it to send the command through the original parser. You can still type any command on the full touchscreen keyboard.
 - **A.I Lowe.** An animated Al Lowe opens with a room-specific joke. Tap for a clue and then your current walkthrough objective. The Play tab reveals that objective once you've heard it.
-- **Inventory and guides.** Tap a carried item to fill in part of a command. Read, zoom, bookmark, or pin a manual page while the game stays on the top screen.
-- **53 achievements.** Major milestones and hidden discoveries unlock from game progress. Scratch a locked card to reveal its goal, and watch for a trophy pop-up on the organizer when you earn one.
-- **Handheld controls.** Walk with the D-pad or left stick and steer the pointer with the right stick. Switch between single-screen and side-by-side views with the bumpers when using one display.
+- **Live inventory.** Tap a carried item to insert its name into your parser command.
 
 ## Retroid screenshots
 
